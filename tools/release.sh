@@ -20,7 +20,9 @@ fail() { echo "release: $*" >&2; exit 1; }
 
 # ── Preflight: the release must be reproducible from what is on GitHub ──────────────
 command -v gh >/dev/null 2>&1 || fail "gh CLI not found — https://cli.github.com"
-gh auth status >/dev/null 2>&1 || fail "gh not authenticated — run: gh auth login"
+# `gh auth token` is the reliable probe: `gh auth status` exits nonzero on a mere
+# token-scope warning even when the active account is fully logged in.
+gh auth token >/dev/null 2>&1 || fail "gh not authenticated — run: gh auth login"
 [ -z "$(git status --porcelain)" ] || fail "working tree is dirty — commit or stash first"
 git merge-base --is-ancestor HEAD '@{upstream}' 2>/dev/null \
   || fail "HEAD is not pushed — run: git push"
