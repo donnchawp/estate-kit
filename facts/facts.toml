@@ -1,0 +1,292 @@
+# The facts layer.
+#
+# Every number, deadline, fee, form name and procedure the kit states lives here.
+# Prose references a fact by key ({{fact:cat.rate}}) and may never restate its value.
+#
+# Every fact carries, from the moment it is drafted:
+#   value        the text substituted into prose
+#   statement    the full sentence, with {{value}} where the value goes
+#   source.url   a primary source: revenue.ie, courts.ie, citizensinformation.ie,
+#                gov.ie, irishstatutebook.ie
+#   source.quote the sentence in that source which establishes the value, verbatim
+#   review_by    the date after which it must be read again
+#   status       unverified (drafted, not yet human-checked) | verified | disputed
+#
+# The quote must contain the value whatever the status, so a transcription error is caught
+# the moment it is written. A drafted fact is not publishable and the build fails on it.
+#
+# To VERIFY a fact: read the source, confirm the quote establishes the value, then set
+#   status = "verified"
+#   verified_on = <the date you read it>
+# That is the whole step. Nothing is renamed.
+#
+# A claim that cannot be sourced is deleted, not softened. See docs/deleted-claims.md.
+#
+# A quote must be VERBATIM in the page's flattened reading order, which for a table means
+# headers before rows ("Group A Group B Group C On or after 2 October 2024 €400,000 ..."),
+# and for a list means items space-joined with no punctuation the page does not contain.
+# A readable reordering is not a quote; `make verify` fetches the live page and will reject it.
+
+# ─── Registering the death ──────────────────────────────────────────────────────
+
+[[fact]]
+key = "death.registration.deadline"
+status = "verified"
+verified_on = 2026-07-11
+value = "3 months"
+statement = "A qualified informant must give the required particulars of a death to a registrar within {{value}} of the date of the death."
+note = "Cite the statute, not a summary page. Commonly misstated as a period of days; it is not."
+review_by = 2028-01-01
+[fact.source]
+url = "https://www.irishstatutebook.ie/eli/2004/act/3/section/37/enacted/en/html"
+retrieved = 2026-07-09
+quote = "within 3 months from the date of the death to give to any registrar the required particulars of the death in the form standing specified for the time being by an tArd-Chláraitheoir"
+
+[[fact]]
+key = "death.registration.late_limit"
+status = "verified"
+verified_on = 2026-07-11
+value = "12 months"
+statement = "A death must be registered within {{value}}."
+note = "Citizens Information states this as an obligation ('must'), which is stronger than the registering-a-death page's 'you have up to'. Prefer the stronger wording."
+review_by = 2027-07-01
+[fact.source]
+url = "https://www.citizensinformation.ie/en/death/when-someone-dies-in-ireland/"
+retrieved = 2026-07-09
+quote = "You should register the death within 3 months, but it must be registered within 12 months."
+
+[[fact]]
+key = "death.registration.cost"
+status = "verified"
+verified_on = 2026-07-11
+value = "free"
+statement = "Registering a death is {{value}}."
+review_by = 2027-07-01
+[fact.source]
+url = "https://www.citizensinformation.ie/en/death/practical-arrangements-after-a-death/registering-a-death/"
+retrieved = 2026-07-09
+quote = "The registration is free."
+
+[[fact]]
+key = "death.certificate.fee"
+status = "verified"
+verified_on = 2026-07-11
+value = "€20"
+statement = "A full standard death certificate costs {{value}}."
+note = """
+How many copies a family needs is an opinion, not a fact, and the Runbook says so: some
+organisations return the certificate, some keep it, some accept a photocopy. Ask each.
+A €5 uncertified photocopy of the register entry exists and is often sufficient — the
+Runbook should say so before a reader buys ten full certificates.
+"""
+review_by = 2027-07-01
+[fact.source]
+url = "https://www.citizensinformation.ie/en/birth-family-relationships/getting-birth-marriage-or-death-certificate/"
+retrieved = 2026-07-09
+quote = "The fees charged for issuing a certificate are: €20 for a full standard certificate €5 for an uncertified photocopy of an entry in the Register"
+
+# ─── The funeral ────────────────────────────────────────────────────────────────
+#
+# No source in the accepted set states a legal deadline for a funeral, and the kit therefore
+# does not say there is none. See docs/adr/0003 for how absence of a deadline is expressed.
+
+[[fact]]
+key = "funeral.who_decides"
+status = "verified"
+verified_on = 2026-07-11
+value = "the immediate family of the person who died"
+statement = "Funeral arrangements are usually made by {{value}}."
+review_by = 2027-07-01
+[fact.source]
+url = "https://www.citizensinformation.ie/en/death/practical-arrangements-after-a-death/funeral-arrangements-and-costs/"
+retrieved = 2026-07-09
+quote = "Funeral arrangements are usually made by the immediate family of the person who died."
+
+[[fact]]
+key = "funeral.disagreement"
+status = "verified"
+verified_on = 2026-07-11
+value = "the personal representatives of the deceased are entitled to make the decisions"
+statement = "If there is disagreement about who should make the arrangements, {{value}}."
+note = "Useful and rarely stated. Resolves a question families ask at the worst moment."
+review_by = 2027-07-01
+[fact.source]
+url = "https://www.citizensinformation.ie/en/death/practical-arrangements-after-a-death/funeral-arrangements-and-costs/"
+retrieved = 2026-07-09
+quote = "If there is disagreement about who should make the arrangements, the personal representatives of the deceased are entitled to make the decisions."
+
+# ─── The SA.2 and the Grant ─────────────────────────────────────────────────────
+
+[[fact]]
+key = "sa2.purpose"
+status = "verified"
+verified_on = 2026-07-11
+value = "the first step in applying to the Probate Office of the High Court for a Grant of Representation"
+statement = "The Statement of Affairs (Probate) Form SA.2 is {{value}}."
+review_by = 2027-07-01
+[fact.source]
+url = "https://www.revenue.ie/en/gains-gifts-and-inheritance/statement-of-affairs-probate-form-s2/index.aspx"
+retrieved = 2026-07-09
+quote = "This form must be completed as the first step in applying to the Probate Office of the High Court for a Grant of Representation."
+
+[[fact]]
+key = "grant.representation.names"
+status = "verified"
+verified_on = 2026-07-11
+value = "a Grant of Probate, when there is a will. Letters of Administration, when there is no will."
+statement = "A Grant of Representation is also known as: {{value}}"
+note = "Revenue's own wording. Note it is Letters of Administration, not 'Grant of Administration'. CONTEXT.md follows Revenue."
+review_by = 2027-07-01
+[fact.source]
+url = "https://www.revenue.ie/en/gains-gifts-and-inheritance/statement-of-affairs-probate-form-s2/index.aspx"
+retrieved = 2026-07-09
+quote = "The Grant of Representation is also known as: a Grant of Probate, when there is a will. Letters of Administration, when there is no will."
+
+[[fact]]
+key = "probate.appointment_wait"
+status = "verified"
+verified_on = 2026-07-11
+value = "10–12 week"
+statement = "There is currently a {{value}} waiting time for appointments with the Probate Office in Dublin."
+note = """
+Volatile. This is the wait for an APPOINTMENT, not the time for a grant to issue. The two are
+routinely conflated; the Courts Service does not publish the second. Short review period. If
+it cannot be re-read, delete it rather than let it drift.
+"""
+review_by = 2026-10-01
+[fact.source]
+url = "https://www.courts.ie/guides/probate-processing-times"
+retrieved = 2026-07-09
+quote = "There is currently a 10–12 week waiting time for appointments with the Probate Office in Dublin."
+
+[[fact]]
+key = "probate.application_returned"
+status = "verified"
+verified_on = 2026-07-11
+value = "three or more queries"
+statement = "An application is returned in its entirety, without full assessment, if title is absent or set out incorrectly, or if it contains {{value}}."
+note = """
+Actionable, because a reader can do something about it: resolve queries and establish title
+before applying. No rejection rate is published; see docs/deleted-claims.md before adding one.
+"""
+review_by = 2026-10-01
+[fact.source]
+url = "https://www.courts.ie/guides/probate-processing-times"
+retrieved = 2026-07-09
+quote = "applications will be returned in their entirety without full assessment if the applicant has: No title and/or if title is set out incorrectly, or If the application contains three or more queries."
+
+# ─── Capital Acquisitions Tax ───────────────────────────────────────────────────
+
+[[fact]]
+key = "cat.rate"
+status = "verified"
+verified_on = 2026-07-11
+value = "33%"
+statement = "The current rate of Capital Acquisitions Tax is {{value}}."
+review_by = 2026-11-01   # re-read after each Budget
+[fact.source]
+url = "https://www.revenue.ie/en/gains-gifts-and-inheritance/cat-thresholds-rates-and-aggregation-rules/cat-rates.aspx"
+retrieved = 2026-07-09
+quote = "The current rate of CAT is 33%. This rate applies in respect of gifts and inheritances taken on or after 6 December 2012."
+
+[[fact]]
+key = "cat.threshold.group_a"
+status = "verified"
+verified_on = 2026-07-11
+value = "€400,000"
+statement = "The Group A threshold is {{value}}."
+note = "Moves at Budget. The kit does NOT say who falls in Group A — that is an entitlement question for a solicitor. It states the amount and links Revenue's group definitions."
+review_by = 2026-11-01
+[fact.source]
+url = "https://www.revenue.ie/en/gains-gifts-and-inheritance/cat-thresholds-rates-and-aggregation-rules/cat-thresholds.aspx"
+retrieved = 2026-07-09
+quote = "Group A Group B Group C On or after 2 October 2024 €400,000 €40,000 €20,000"
+
+[[fact]]
+key = "cat.threshold.group_b"
+status = "verified"
+verified_on = 2026-07-11
+value = "€40,000"
+statement = "The Group B threshold is {{value}}."
+review_by = 2026-11-01
+[fact.source]
+url = "https://www.revenue.ie/en/gains-gifts-and-inheritance/cat-thresholds-rates-and-aggregation-rules/cat-thresholds.aspx"
+retrieved = 2026-07-09
+quote = "Group A Group B Group C On or after 2 October 2024 €400,000 €40,000 €20,000"
+
+[[fact]]
+key = "cat.threshold.group_c"
+status = "verified"
+verified_on = 2026-07-11
+value = "€20,000"
+statement = "The Group C threshold is {{value}}."
+review_by = 2026-11-01
+[fact.source]
+url = "https://www.revenue.ie/en/gains-gifts-and-inheritance/cat-thresholds-rates-and-aggregation-rules/cat-thresholds.aspx"
+retrieved = 2026-07-09
+quote = "Group A Group B Group C On or after 2 October 2024 €400,000 €40,000 €20,000"
+
+[[fact]]
+key = "cat.pay_and_file"
+status = "verified"
+verified_on = 2026-07-11
+value = "31 October"
+statement = "Where the valuation date falls between 1 January and 31 August, the pay and file deadline is {{value}} in that year. Where it falls between 1 September and 31 December, it is {{value}} in the following year."
+note = """
+The condition is the fact. Never state the date without it. A beneficiary with a September
+valuation date who believes the deadline is this 31 October will file a year early; one who
+mistakes the rule the other way will file a year late.
+"""
+review_by = 2026-11-01
+[fact.source]
+url = "https://www.revenue.ie/en/gains-gifts-and-inheritance/cat-thresholds-rates-and-aggregation-rules/important-dates-for-cat.aspx"
+retrieved = 2026-07-09
+quote = "Where the valuation date is: between 1 January and 31 August, the pay and file deadline is 31 October in that year between 1 September and 31 December, the pay & file deadline is 31 October in the following year."
+
+# ─── Notification ───────────────────────────────────────────────────────────────
+
+[[fact]]
+key = "notification.checklist"
+status = "verified"
+verified_on = 2026-07-11
+value = "banks, building society, credit union, post office, companies in which shares are held"
+statement = "Citizens Information's checklist of things to do following a bereavement includes notifying {{value}}, among others."
+note = "Point at the checklist rather than asserting the unsourceable negative that no single notification service exists."
+review_by = 2027-07-01
+[fact.source]
+url = "https://www.citizensinformation.ie/en/death/practical-arrangements-after-a-death/checklist-of-things-to-do-following-a-bereavement/"
+retrieved = 2026-07-09
+quote = "Notify banks, building society, credit union, post office, companies in which shares are held, etc"
+
+[[fact]]
+key = "dsp.must_inform"
+status = "verified"
+verified_on = 2026-07-11
+value = "the Department of Social Protection (DSP)"
+statement = "If the person was getting a State pension or another social welfare payment, you must inform {{value}}."
+note = "An obligation, not a courtesy. Payments made after death are recoverable from the estate."
+review_by = 2027-07-01
+[fact.source]
+url = "https://www.citizensinformation.ie/en/death/when-someone-dies-in-ireland/"
+retrieved = 2026-07-09
+quote = "if the person was getting a State pension or another social welfare payment, you must inform the Department of Social Protection (DSP)"
+
+# ─── Deadlines that are easy to miss ────────────────────────────────────────────
+
+[[fact]]
+key = "cohabitant.redress_deadline"
+status = "verified"
+verified_on = 2026-07-11
+value = "6 months of an application for a Grant of Probate"
+statement = "A financially dependent cohabitant applying for provision from the estate under the redress scheme must apply within {{value}}."
+note = """
+A genuine hard deadline, and the one most likely to be missed, because the person it affects
+is often not the personal representative and may not be told. The kit states that the deadline
+exists and routes to a solicitor immediately. It does NOT advise on entitlement — whether the
+scheme applies at all is out of scope. See docs/adr/0003.
+"""
+review_by = 2027-07-01
+[fact.source]
+url = "https://www.citizensinformation.ie/en/death/when-someone-dies-in-ireland/"
+retrieved = 2026-07-09
+quote = "You must make an application for provision from their estate within 6 months of an application for a Grant of Probate."

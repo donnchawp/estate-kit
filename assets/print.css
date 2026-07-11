@@ -1,0 +1,168 @@
+/* Print-first. The screen rendering is a preview of the page, not a website. */
+
+@page {
+  size: A4;
+  margin: 20mm 18mm 18mm;
+}
+
+:root {
+  --ink: #14110f;
+  --rule: #b9b2aa;
+  --quiet: #5d564f;
+}
+
+html {
+  font: 11.5pt/1.55 "Charter", "Iowan Old Style", Georgia, serif;
+  color: var(--ink);
+}
+
+body {
+  max-width: 44em;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  hyphens: auto;
+}
+
+h1 {
+  font-size: 1.9em;
+  line-height: 1.15;
+  margin: 0 0 1.6rem;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: 1.25em;
+  margin: 2.4rem 0 0.6rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--rule);
+}
+
+h3 {
+  font-size: 1.05em;
+  margin: 1.6rem 0 0.4rem;
+}
+
+/* A heading stranded at the foot of a page sends the reader to the wrong section. */
+h1, h2, h3 {
+  break-after: avoid;
+  break-inside: avoid;
+}
+
+p, li {
+  orphans: 3;
+  widows: 3;
+}
+
+ul {
+  padding-left: 1.2em;
+}
+
+li {
+  margin: 0.25rem 0;
+}
+
+blockquote {
+  margin: 1.2rem 0;
+  padding: 0.1rem 0 0.1rem 1rem;
+  border-left: 2px solid var(--rule);
+  color: var(--quiet);
+  break-inside: avoid;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--rule);
+}
+
+code {
+  font: 0.9em/1 ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 2rem 0;
+}
+
+/* Fill-in lines. Written as `_____ Name of bank` in the Markdown source.
+   The rule comes first so the hand writes on it and the label sits beneath. */
+.fill {
+  break-inside: avoid;
+  margin: 1.3rem 0 0.9rem;
+}
+
+.fill .rule {
+  display: block;
+  border-bottom: 1px solid var(--ink);
+  height: 1.9em;
+}
+
+.fill .label {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.8em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+
+/* Each sheet begins a new page. A sheet split across a fold cannot be filled in.
+   page-break-before is the legacy alias; Chrome still honours it more reliably here. */
+h2.sheet {
+  page-break-before: always;
+  break-before: page;
+  border-top: 0;
+  padding-top: 0;
+  margin-top: 0;
+}
+
+/* The reader numbers the copies by hand: "Sheet 4 · page 2 of 3". */
+.pagefoot {
+  margin-top: 2.5rem;
+  text-align: right;
+  font-size: 0.75em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+
+/* Draft mode only. A page that leaves the building must never carry these. */
+.draft-banner {
+  margin: 0 0 1.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1.5px solid var(--ink);
+  font: 600 0.75em/1.3 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+mark.unverified {
+  background: none;
+  padding: 0 0.15em;
+  border-bottom: 2px dotted var(--ink);
+}
+
+mark.unverified::after {
+  content: " [unverified]";
+  font-size: 0.7em;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  vertical-align: 0.35em;
+}
+
+/* Chrome prints backgrounds only with -webkit-print-color-adjust; the watermark must
+   survive on a monochrome office printer, so it is drawn with borders and text. */
+html.draft body::before {
+  content: "DRAFT";
+  position: fixed;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-28deg);
+  font: 700 7rem/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0.1em;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(20, 17, 15, 0.13);
+  pointer-events: none;
+  z-index: 100;
+}
