@@ -22,7 +22,9 @@ question and tells you to bring it to a solicitor.
 
 Every number, deadline, fee and form name lives in [`facts/facts.toml`](facts/facts.toml),
 carrying a link to a primary source, the sentence in that source which establishes it, the
-date a human read that sentence, and the date it must be read again.
+date a human read that sentence, and the date it must be read again. To review the facts
+without reading a data file, see **[the sources list](docs/SOURCES.md)** — every claim, its
+exact source quote, and a link.
 
 Prose refers to a fact by key. It cannot restate a value inline, because `make prose` fails
 if a rendered sentence contains a digit it did not get from a verified fact. `make facts`

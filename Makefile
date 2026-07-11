@@ -14,13 +14,14 @@ CHROME ?= $(shell for p in \
 DOCS := workbook runbook
 PDFS := $(addprefix $(BUILD)/,$(addsuffix .pdf,$(DOCS)))
 
-.PHONY: help check facts prose build draft pdf clean
+.PHONY: help check facts prose sources build draft pdf clean
 
 help: ## Show this help
 	@grep -hE '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) \
 		| awk 'BEGIN{FS=":.*?## "}{printf "  \033[36m%-7s\033[0m %s\n", $$1, $$2}'
 
 check: facts prose ## Run every gate the build enforces
+	@$(PYTHON) tools/render_sources.py --check
 
 facts: ## Verify every fact has a primary source, a quote, and a read date
 	@$(PYTHON) tools/validate_facts.py
@@ -30,6 +31,9 @@ prose: ## Verify prose states no number it has not cited
 
 verify: ## Re-check stored quotes against live sources (networked; KEY=<key> for one)
 	@$(PYTHON) tools/verify_source.py $(KEY)
+
+sources: ## Regenerate docs/SOURCES.md from the facts layer
+	@$(PYTHON) tools/render_sources.py
 
 build: check ## Render the Workbook and Runbook to print-ready PDFs
 	@$(PYTHON) tools/render.py
