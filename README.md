@@ -2,7 +2,7 @@
 
 A free estate handover kit for the Republic of Ireland, in two documents.
 
-**The Workbook** is filled in by hand while you are alive. It records where your documents,
+**The Workbook** is filled in by hand, ahead of time. It records where your documents,
 accounts and contacts are kept.
 
 **The Runbook** is read after a death. It gives the order of the tasks, what blocks what,

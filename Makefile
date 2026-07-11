@@ -14,7 +14,7 @@ CHROME ?= $(shell for p in \
 DOCS := workbook runbook
 PDFS := $(addprefix $(BUILD)/,$(addsuffix .pdf,$(DOCS)))
 
-.PHONY: help check facts prose sources build draft pdf clean
+.PHONY: help check facts prose sources build draft pdf release clean
 
 help: ## Show this help
 	@grep -hE '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) \
@@ -34,6 +34,9 @@ verify: ## Re-check stored quotes against live sources (networked; KEY=<key> for
 
 sources: ## Regenerate docs/SOURCES.md from the facts layer
 	@$(PYTHON) tools/render_sources.py
+
+release: ## Cut a dated GitHub release with fresh PDFs (DRY=1 to preview)
+	@bash tools/release.sh $(if $(DRY),--dry-run,)
 
 build: check ## Render the Workbook and Runbook to print-ready PDFs
 	@$(PYTHON) tools/render.py

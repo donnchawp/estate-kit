@@ -1,6 +1,6 @@
 # The Workbook
 
-For someone who is alive, and would rather their family did not have to guess.
+For anyone who would rather their family did not have to guess.
 
 ## How to use this
 
