@@ -8,6 +8,9 @@ accounts and contacts are kept.
 **The Runbook** is read after a death. It gives the order of the tasks, what blocks what,
 and which of the deadlines are real.
 
+**[Download the kit](https://github.com/donnchawp/estate-kit/releases/latest)** — print-ready
+PDFs, no building required. Or build them yourself with `make build`.
+
 Both are printed and used on paper. Nothing here collects, stores or transmits anything you
 write into them — see [ADR-0001](docs/adr/0001-print-first-no-software-touches-user-data.md).
 
